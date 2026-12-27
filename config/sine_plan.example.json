@@ -1,0 +1,15 @@
+{
+  "mean_n": 1500,
+  "amplitude_n": 1000,
+  "frequency_hz": 1,
+  "cycles": 100,
+  "peak_ctrl": "ONE",
+  "ramp_nps": 100,
+  "limits": {
+    "pos_upper_mm": 1.0,
+    "pos_lower_mm": -1.0,
+    "load_upper_n": 3000,
+    "load_lower_n": -200,
+    "reaction": "ACTION"
+  }
+}

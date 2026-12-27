@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "lf5504": {
+      "command": "python",
+      "args": [
+        "C:\\path\\to\\lf5504-mcp\\server\\run_server.py"
+      ],
+      "env": {
+        "LF5504_DOPE_DIR": "C:\\path\\to\\DynamicExpert",
+        "LF5504_BRIDGE_EXE": "C:\\path\\to\\lf5504-mcp\\bridge\\bin\\DoPEBridge.exe",
+        "LF5504_WORKDIR": "C:\\path\\to\\lf5504-mcp\\runtime\\sessions",
+        "LF5504_MCP_ENABLE_MOTION": "0",
+        "LF5504_MOCK": "0"
+      }
+    }
+  }
+}

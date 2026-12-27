@@ -1,0 +1,27 @@
+# DoPE / DOLI proprietary runtime files (never commit)
+bridge/bin/
+server/tests/_tmp*/
+server/tests/__pycache__/
+*.dll
+*.pdb
+*.exe
+
+# Runtime logs / sessions
+runtime/
+*.csv
+*.jsonl
+*.png
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,3 @@
+# Optional dependencies for analysis/analyze_sine.py (plots and sine-fit).
+numpy
+Pillow

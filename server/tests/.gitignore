@@ -1,0 +1,4 @@
+# Temporary directories created by the server test-suite (normally removed on teardown).
+# Each test module uses its own _tmp_<module>_<pid>_<random>/ root so that parallel
+# runs (or several agents running tests at once) can never delete each other's files.
+_tmp*/
