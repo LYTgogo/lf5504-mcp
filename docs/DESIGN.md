@@ -28,6 +28,7 @@ LF5504 / DOLI EDCi50 controller
 ```
 lf5504-mcp/
   README.md
+  LICENSE
   .gitignore
   docs/
     DESIGN.md

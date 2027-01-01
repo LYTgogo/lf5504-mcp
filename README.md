@@ -2,7 +2,7 @@
 
 把 LF5504 / DOLI EDCi50 电液伺服疲劳试验机的 DoPE 程控能力封装成 [MCP](https://modelcontextprotocol.io/) 服务器的**初始原型**，让 AI 客户端（DSH 或其它支持 stdio MCP 的客户端）通过标准工具调用完成“ON → 高压 → 回 0 → 清零 → 保护限位 → 正弦载荷 → 停止/回 0”的流程。
 
-- 仓库：[LYTgogo/lf5504-mcp](https://github.com/LYTgogo/lf5504-mcp)（**私有仓库**，需要仓库访问权限）
+- 仓库：[LYTgogo/lf5504-mcp](https://github.com/LYTgogo/lf5504-mcp)（**公开仓库，开源**；采用 [MIT License](LICENSE)）
 - 文档：[设计文档](docs/DESIGN.md) · [工具参考](docs/TOOLS.md) · [配置示例说明](config/README.md)
 - 版本：`0.1.0`（v0.1 初始原型，接口与行为可能调整）
 
@@ -95,6 +95,7 @@ LF5504 / DOLI EDCi50 控制器
 ```
 lf5504-mcp/
   README.md                     本文件
+  LICENSE                       MIT 许可证
   .gitignore                    排除 bridge/bin/、*.dll、*.exe、runtime/ 等（专有 DLL 不提交）
   docs/
     DESIGN.md                   设计与协议（工具面第 4 节；桥接协议第 3 节）
@@ -157,7 +158,7 @@ lf5504-mcp/
 
 ### 6.1 获取代码
 
-仓库是私有的，需要先获得访问权限：
+仓库已开源（MIT License），可直接克隆：
 
 ```powershell
 git clone https://github.com/LYTgogo/lf5504-mcp.git
@@ -398,8 +399,19 @@ python -m unittest discover -s server\tests -v
 
 ## 13. 相关文档
 
+- [LICENSE](LICENSE)：MIT 许可证（Copyright (c) 2026-2027 LYTgogo）。
 - [docs/DESIGN.md](docs/DESIGN.md)：总体设计、桥接协议（bridge 命令/错误码）、工具面与安全原则。
 - [docs/TOOLS.md](docs/TOOLS.md)：17 个 MCP 工具的完整参考（用途、参数、`confirm`、运动开关、返回、前置条件、错误）。
 - [config/README.md](config/README.md)：MCP 客户端配置与正弦方案模板的说明。
 - [config/mcp_config.example.json](config/mcp_config.example.json)：Windows 下 `mcpServers` 配置示例（占位符路径）。
 - [config/sine_plan.example.json](config/sine_plan.example.json)：1500 N ± 1000 N、1 Hz、100 周期、PeakCtrl=ONE、ramp 100 N/s 的方案参数模板。
+
+---
+
+## 14. 许可证
+
+本项目源码与文档采用 **MIT License** 开源，版权归 **LYTgogo** 所有，全文见 [LICENSE](LICENSE)。
+
+你可以在遵守 MIT 许可证（保留版权声明与许可声明）的前提下自由使用、修改、分发本项目，包括商业用途。本项目按“现状”提供，不附带任何明示或默示担保；用于真实试验机控制前请自行评估并承担安全责任。
+
+> 说明：DOLI/DynamicExpert 的专有文件（如 `DoPE10Net.dll`、`DoPE10.dll`、`DoPEDll` 相关运行库与手册）**不在本仓库内**，不属于 MIT 许可授权范围；使用它们须遵守原厂许可。仓库中的 mock/伪桥接测试不依赖这些文件。
